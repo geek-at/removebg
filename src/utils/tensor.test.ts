@@ -36,12 +36,14 @@ describe('maskToAlpha', () => {
 });
 
 describe('TIERS', () => {
-    it('lists three tiers in order with RMBG-1.4 using mean 0.5', () => {
-        expect(TIER_ORDER).toEqual(['fast', 'balanced', 'high']);
+    it('lists four tiers in order with RMBG-1.4 using mean 0.5', () => {
+        expect(TIER_ORDER).toEqual(['fast', 'balanced', 'high', 'best']);
         expect(TIERS.balanced.mean).toEqual([0.5, 0.5, 0.5]);
         expect(TIERS.balanced.std).toEqual([1, 1, 1]);
         expect(TIERS.fast.size).toBe(320);
         expect(TIERS.high.post).toBe('clamp');
+        expect(TIERS.best.post).toBe('clamp');
+        expect(TIERS.best.size).toBe(1024);
         for (const id of TIER_ORDER) expect(TIERS[id].url).toMatch(/^https:\/\/huggingface\.co\/.+\.onnx$/);
     });
 });

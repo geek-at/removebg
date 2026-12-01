@@ -8,7 +8,7 @@ A privacy-first, local background remover PWA using ONNX Runtime Web. Remove bac
 
 - **🔒 100% Local Processing**: All image processing happens in your browser
 - **🚫 No Server Required**: No uploads, no tracking, complete privacy
-- **🤖 3 Quality Tiers**: From a 5 MB fast model to BEN2 for the best edges
+- **🤖 4 Quality Tiers**: From a 5 MB fast model to BEN3 for the finest detail
 - **⚡ WebGPU**: Runs on your GPU when available, with a CPU fallback
 - **📱 PWA**: Install as an app, works offline after first load
 - **🎨 Modern Brutalist UI**: Bold, high-contrast design
@@ -35,7 +35,8 @@ npm run preview
 |------|-------|----------|----------|
 | **Fast** | u2netp | ~5 MB | Quick cut-outs for small web images |
 | **Balanced** | RMBG-1.4 | ~88 MB | General use |
-| **High** | BEN2 | ~219 MB | Best edges and hair; slow without a GPU |
+| **High** | BEN2 | ~219 MB | Soft edges and hair; slow without a GPU |
+| **Best** | BEN3 | ~217 MB | Finest detail (spokes, strands, see-through gaps); slow without a GPU |
 
 Models run on your GPU through WebGPU when the browser supports it and fall back
 to multi-threaded WebAssembly on the CPU otherwise. Each model is downloaded once
@@ -49,6 +50,7 @@ and then kept in the browser's cache storage.
   - u2netp from [bg-remover-models](https://huggingface.co/robertwt7/bg-remover-models)
   - RMBG-1.4 from [briaai](https://huggingface.co/briaai/RMBG-1.4) (non-commercial licence)
   - BEN2 from [onnx-community](https://huggingface.co/onnx-community/BEN2-ONNX)
+  - BEN3 from [PramaLLC](https://huggingface.co/PramaLLC/BEN3), exported to ONNX with `scripts/export-ben3` and hosted at [geek-at/BEN3-ONNX](https://huggingface.co/geek-at/BEN3-ONNX) (contains a DINOv3 encoder, so the [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md) applies)
 - **Tests**: Vitest (`npm test`)
 - **PWA**: vite-plugin-pwa
 - **Icons**: lucide-react

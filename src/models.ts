@@ -1,4 +1,4 @@
-export type TierId = 'fast' | 'balanced' | 'high';
+export type TierId = 'fast' | 'balanced' | 'high' | 'best';
 export type Backend = 'webgpu' | 'wasm';
 
 /** How a model's raw output becomes an alpha mask. */
@@ -55,6 +55,18 @@ export const TIERS: Record<TierId, Tier> = {
         std: IMAGENET_STD,
         post: 'clamp',
     },
+    best: {
+        id: 'best',
+        name: 'Best (BEN3)',
+        hint: 'Finest detail · slow without a GPU',
+        downloadMB: 217,
+        // Our own export of PramaLLC/BEN3 (scripts/export-ben3); the best-of-3 mask pick is inside the graph.
+        url: HF + 'geek-at/BEN3-ONNX/resolve/main/onnx/model_fp16.onnx',
+        size: 1024,
+        mean: IMAGENET_MEAN,
+        std: IMAGENET_STD,
+        post: 'clamp',
+    },
 };
 
-export const TIER_ORDER: TierId[] = ['fast', 'balanced', 'high'];
+export const TIER_ORDER: TierId[] = ['fast', 'balanced', 'high', 'best'];
